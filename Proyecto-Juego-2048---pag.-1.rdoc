@@ -19,6 +19,9 @@ Las tareas a realizar se presentan a continuación:
 7. Para este punto ya se contará con las funciones esenciales para el funcionamiento del programa, lo que prosigue entonces, es integrar todas estas funciones en un código principal que las ejecute de forma coherente.
 8. Una vez listos todos los aspectos principales del juego, se procederá entonces a realizar las mejoras a la interfaz de usuario, así como cualquier otro reajuste que sea necesario aplicar al código principal para mejorar la efectividad del programa.
 
+Historial del proyecto:
+
+
 Descripción de los algoritmos:
 
 La siguiente función se en carga de crear la matriz de 4x4 de ceros. Luego le agrega un valor aleatorio entre 2 y 4 a dos casillas aleatorias.

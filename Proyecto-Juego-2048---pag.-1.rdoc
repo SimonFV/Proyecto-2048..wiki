@@ -21,6 +21,7 @@ Las tareas a realizar se presentan a continuación:
 
 Historial del proyecto:
 
+https://github.com/SimonFV/Proyecto-2048./commits/master
 
 Descripción de los algoritmos:
 

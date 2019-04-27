@@ -4,18 +4,18 @@ Simón Josué Fallas Villalobos
 
 Descripción del Proyecto:
 
-El proyecto consiste en desarrollar en Python una versión del juego 2048, disponible en https://play2048.co/, en la que el usuario podrá escoger la base (decimal, binaria, octal, hexadecimal) en la que desea jugar y el tipo de operación: suma o multiplicación. Además, al ejecutarse el juego, se desplegará una tabla con las mejores puntuaciones por usuario, y un apartado donde el jugador podrá ingresar su nombre de usuario para que su puntuación final sea registrada en la tabla. 
+El proyecto consiste en desarrollar en Python una versión del juego 2048, disponible en https://play2048.co/, en la que el usuario podrá escoger la base (decimal, binaria, octal, hexadecimal) en la que desea jugar. Además, al ejecutarse el juego, se desplegará una tabla con las mejores puntuaciones por usuario, y un apartado donde el jugador podrá ingresar su nombre de usuario para que su puntuación final sea registrada en la tabla. 
 
 Planificación del Proyecto:
 
 Para desarrollar este proyecto se irán construyendo por separado las diferentes funciones necesarias para el funcionamiento del programa. Luego se integrarán a un código principal encargado de manipularlas de forma correcta.
 Las tareas a realizar se presentan a continuación:
 1. Se iniciará el proyecto creando la matriz principal de 4x4 encargada de almacenar los valores del juego. Además se incluirá una función encargada de seleccionar las dos posiciones aleatorias en donde se incluirán los valores entre 2 y 4 con los que se inicia el juego.
-2. Luego se diseñará una interfaz básica para incluir los aspectos generales que poseerá el juego. Esta primera fase de la interfaz tendrá: la matriz de 4x4 donde se desenvolverá el juego, la tabla de puntuaciones, un apartado para ingresar el nombre de usuario, las opciones para el modo de juego (operación suma/multiplicación, base decimal/binaria/octal/hexadecimal), y un cuadro de información de utilidad para orientar al usuario.
-3. El siguiente paso consiste en desarrollar la función principal encargada de realizar los movimientos de las casillas de la matriz en la dirección requerida, y de sumar o multiplicar los valores que sean iguales.
+2. Luego se diseñará una interfaz básica para incluir los aspectos generales que poseerá el juego. Esta primera fase de la interfaz tendrá: la matriz de 4x4 donde se desenvolverá el juego, la tabla de puntuaciones, un apartado para ingresar el nombre de usuario, las opciones para el modo de juego (base decimal/binaria/octal/hexadecimal), y un cuadro de información de utilidad para orientar al usuario.
+3. El siguiente paso consiste en desarrollar la función principal encargada de realizar los movimientos de las casillas de la matriz en la dirección requerida, y de sumar los valores que sean iguales.
 4. Las operaciones en el código se realizaran en base decimal, por lo que se añadirá una función para que convierta los valores a las demás bases según la selección del usuario, y así mostrar los valores correctos por pantalla.
 5. Seguido de esto se trabajará en una función capaz de reconocer las pulsaciones del teclado e identificar si se trata de alguna de las flechas, para así realizar el movimiento correspondiente a la matriz del juego.
 6. Con la ayuda de un archivo de texto, se desarrollará la función encargada de guardar los valores de la tabla de puntuaciones en este archivo, además de leer estos valores para mostrarlos en la interfaz cuando se ejecute el juego.
 7. Se deberá añadir luego, una función que evalúe el estado de la matriz del juego, y determine cuando se gana o se pierde para terminar la partida y agregar el resultado a la tabla de puntuaciones.
-7. Para este punto ya se contará con las funciones esenciales para el funcionamiento del programa, lo que prosigue entonces, es integrar todas estas funciones en un código principal que las ejecute de forma coherente.
-8. Una vez listos todos los aspectos principales del juego, se procederá entonces a realizar las mejoras a la interfaz de usuario, así como cualquier otro reajuste que sea necesario aplicar al código principal para mejorar la efectividad del programa.
+8. Para este punto ya se contará con las funciones esenciales para el funcionamiento del programa, lo que prosigue entonces, es integrar todas estas funciones en un código principal que las ejecute de forma coherente.
+9. Una vez listos todos los aspectos principales del juego, se procederá entonces a realizar las mejoras a la interfaz de usuario, así como cualquier otro reajuste que sea necesario aplicar al código principal para mejorar la efectividad del programa.

@@ -1,7 +1,3 @@
-Proyecto Juego 2048
-
-Simón Josué Fallas Villalobos
-
 Descripción del Proyecto:
 
 El proyecto consiste en desarrollar en Python una versión del juego 2048, disponible en https://play2048.co/, en la que el usuario podrá escoger la base (decimal, binaria, octal, hexadecimal) en la que desea jugar. Además, al ejecutarse el juego, se desplegará una tabla con las mejores puntuaciones por usuario, y un apartado donde el jugador podrá ingresar su nombre de usuario para que su puntuación final sea registrada en la tabla. 

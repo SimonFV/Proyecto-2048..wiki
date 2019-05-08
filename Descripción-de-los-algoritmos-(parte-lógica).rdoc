@@ -1,0 +1,94 @@
+Descripción de los algoritmos
+
+A continuación se detallan las tareas que realizan las diferentes funciones y métodos del programa.
+
+Las siguientes librerías se importaron para la creación de la interfaz con Tkinter, el uso de ventanas emergentes, selección de valores aleatorios y realizar copias muertas de variables, respectivamente.
+ from tkinter import Tk
+ from tkinter import *
+ from tkinter import ttk, font
+ from tkinter import messagebox
+ import random
+ import copy
+
+Primero se describirán las funciones de la parte lógica del programa, dedicadas a modificar la matriz principal. La primera de ellas es la que precisamente se encarga de crear la matriz y retornarla para su uso cuando se necesite. Para esto se crea una variable x que es igual a una matriz 4x4 con todos los valores de sus casillas como 0. Seguido se le añaden dos valores iniciales aleatorios con las funciones siguientes. La tercera función se asegura que el segundo valor no sea igual al primero, así siempre se obtienen dos valores iniciales.
+ #Crea la matriz inicial del juego x con los dos valores aleatorios.
+ def gam():
+    x=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]
+    m=[0,1,2,3]
+    a=ran(m) #valores filas y columnas de la primera posicion
+    b=ran(m)
+    c=ran1(a,b,m)  #segundo valor diferente al primero
+    x[a][b]=ran([2,2,2,2,2,4])
+    x[c[0]][c[1]]=ran([2,2,2,2,2,4])
+    return x
+ #Escoje un valor aleatorio de una lista
+ def ran(m):
+    y=random.choice(m)
+    return y
+ #Escoje un valor aleatorio distinto al primero
+ def ran1(a,b,m):
+    a2=ran(m)
+    b2=ran(m)
+    if(a==a2 and b==b2):
+        return ran1(a,b,m)
+    else:
+        return [a2,b2]
+
+En la línea 586 se encuentra la función principal encargada de crear la ventana principal ve y de definir el objeto con las características de la interfaz. Además de la condición que permite que se inicie apenas se corre el programa.
+ def main():
+    ve = Tk()
+    game = App(ve)
+    return 0
+
+ if __name__ == '__main__':
+    main()
+
+Pasamos a la línea 13 donde se define la clase de la interfaz y su primer método __init__, el cual se encarga de inicializar las variables principales que van dentro de la ventana principal y que serán utilizadas luego por los demás métodos, como el tiempo, la matriz, los labels, botones, etc. Aquí también se incluyen la función bind() que reconoce las pulsaciones del teclado y el loop de la ventana.
+ class App():
+    def __init__(self, master):
+        self.ve = master
+        self.ve.geometry("620x500")
+        self.ve.configure(bg = "gray70")
+        self.ve.title("2048!!")
+        .
+        .
+        .
+
+        self.gr4.columnconfigure(4, weight=1)
+        self.gr4.columnconfigure(5, weight=1)
+
+        self.ve.bind("<Up>", self.funcMove)
+        self.ve.bind("<Down>", self.funcMove)
+        self.ve.bind("<Left>", self.funcMove)
+        self.ve.bind("<Right>", self.funcMove)
+
+        self.ve.mainloop()
+
+Los siguientes dos métodos se encargan de modificar las variables tipo label en base a los valores de la matriz, así como de darles color y forma.
+    def construir(self):
+        b=self.run
+        self.forma(0,0)
+        self.ma00.configure(text=conv(self.x[0][0],b), relief=self.r, bg = self.c)
+        .
+        .
+        .
+        self.forma(3,3)
+        self.ma33.configure(text=conv(self.x[3][3],b), relief=self.r, bg = self.c)
+        
+    def forma(self,i,j):
+        if(self.x[i][j]==0):
+            self.r="sunken"
+        else:
+            self.r="raised"
+        if(self.x[i][j]==0):
+            self.c="gray40"
+        .
+        .
+        .
+        elif(self.x[i][j]==2048):
+            self.c="magenta"
+        elif(self.x[i][j]==4096):
+            self.c="deeppink"
+        else:
+            self.c="red"
+

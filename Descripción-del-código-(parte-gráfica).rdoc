@@ -1,3 +1,4 @@
+En esta sección se explicará la parte gráfica, como la extensión de algunos métodos es muy larga se cortarán trozos del código en los ejemplos, pero se puede consultar el código completo desde el repositorio.
 En la línea 586 se encuentra la función principal encargada de crear la ventana principal ve y de definir el objeto con las características de la interfaz. Además de la condición que permite que se inicie apenas se corre el programa.
  def main():
     ve = Tk()
@@ -7,7 +8,7 @@ En la línea 586 se encuentra la función principal encargada de crear la ventan
  if __name__ == '__main__':
     main()
 
-Pasamos a la línea 13 donde se define la clase de la interfaz y su primer método __init__, el cual se encarga de inicializar las variables principales que van dentro de la ventana principal y que serán utilizadas luego por los demás métodos, como el tiempo, la matriz, los labels, botones, etc. Aquí también se incluyen la función bind() que reconoce las pulsaciones del teclado y el loop de la ventana.
+Pasamos a la línea 13 donde se define la clase de la interfaz y su primer método __init__, el cual se encarga de inicializar las variables principales que van dentro de la ventana principal y que serán utilizadas luego por los demás métodos, como el tiempo, la matriz, los labels, botones, etc. Aquí también se incluyen la función bind() que reconoce las pulsaciones del teclado, y el loop de la ventana. Hay una variable que cuya importancia es necesario destacar, la self.run, esta variable funciona como una llave, permitiendo a los diferentes métodos ejecutarse solamente cuando esta tenga un valor determinado que se los permita, de esta forma se pueden observar todos los elementos de la interfaz a la vez, pero sin que sean interactivos, haciendo posible generar un orden para ir activando los diferentes widgets en base a las entradas del usuario. 
  class App():
     def __init__(self, master):
         self.ve = master
@@ -55,3 +56,138 @@ Los siguientes dos métodos se encargan de modificar las variables tipo label en
             self.c="deeppink"
         else:
             self.c="red"
+
+El siguiente método recibe un valor específico dependiendo de si se pulsa alguno de los botones que seleccionan la base. Con este valor entonces, se transforma la variable self.run en 2, 8, 10, o 16, para así saber en que base se esta jugando cuando se hagan los movimientos y convertir los valores a la base correcta. Además, es el método que inicia la partida luego de que se selecciona la base.
+    def base(self,b):
+        if(self.run==1):
+            self.crono()
+        if(self.run!=0):
+            if(b==2):
+                self.run=2
+                self.bi.configure(bg="yellow")
+            .
+            .
+            .
+            self.info.configure(text="MUEVA LAS CASILLAS CON LAS FLECHAS",bg = "skyblue")
+         
+            self.construir()
+
+Este método tiene múltiples tareas. Se encarga principalmente de llamar a las funciones lógicas que realizan el movimiento de la matriz y que determinan el estado de la partida, y tomar acción en base a los datos recibidos. Primero realiza el movimiento dependiendo del evento ingresado por teclado, luego pregunta si la matriz inicial es igual a la segunda obtenida después del movimiento, si es igual significa que no hubieron cambios, entonces no genera un nuevo valor aleatorio. Si es diferente, entonces genera un nuevo valor en una casilla vacía, y después pregunta si todavía quedan movimientos posibles. Si ya no hay más movimientos posibles, entonces termina la partida cambiando el valor de self.run para que ya no se puedan ingresar por teclado más movimientos. También, se de ir sumando los puntos a la variable que los almacena, y de preguntar en cada movimiento si se alcanzó los 2048 para mostrar el mensaje de victoria.
+    def funcMove(self,event):
+        if(self.run==2 or self.run==8 or self.run==10 or self.run==16):
+            if(event.keysym=="Up"): 
+                z=copy.deepcopy(self.x)
+                d = copy.deepcopy(suma(self.x,0,0,1,0,1,0,2,0,0,0))
+            elif(event.keysym=="Down"):
+                z=copy.deepcopy(self.x)
+                d = copy.deepcopy(suma(self.x,3,0,-1,0,1,0,1,0,0,0))
+            elif(event.keysym=="Left"):
+                z=copy.deepcopy(self.x)
+                d = copy.deepcopy(suma(self.x,0,0,0,1,0,1,2,0,0,0))
+            elif(event.keysym=="Right"):
+                z=copy.deepcopy(self.x)
+                d = copy.deepcopy(suma(self.x,0,3,0,-1,0,1,1,0,0,0))  
+            self.x = d[0]
+            self.puntos = self.puntos + d[1]
+            p=copy.deepcopy(ran2(self.x))
+            if(self.x!=z):
+                if(d[2]==2048):
+                    self.info.configure(text="¡LO HAS CONSEGUIDO, FELICIDADES!",bg = "springgreen1")
+                if(p!=0):
+                    self.x[p[0]][p[1]]=ran([2,2,2,2,2,4])
+                    self.construir()
+                    self.points.configure(text=self.puntos)
+                if(gameover(self.x,0,0,0)==False):
+                    self.run=0
+                    self.info.configure(text="NO HAY MAS MOVIMIENTOS",bg = "salmon")
+                    self.save_text()
+                    self.seg=1
+                    self.min=5
+                    self.puntos=0
+
+El siguiente método muestra la tabla de puntuaciones en la interfaz con los datos de la variable self.sc que contiene temporalmente las líneas del archivo de texto.
+    def tabla(self,b):
+        if(b<19):
+            Label(self.gr3, text=self.sc[b][:-1]).grid(pady=2, padx=2, row=b+1, column=0, sticky=(N, S, E, W))
+            Label(self.gr3, text=self.sc[b+1][:-1], bd=2, relief="ridge").grid(pady=2, padx=2, row=b+1, 
+                                                                                column=1, sticky=(N, S, E, W))
+            self.tabla(b+2)
+
+Estos tres métodos siguientes se relacionan. Manipulan el apartado de la información del usuario. Reciben el nombre del usuario y lo almacenan temporalmente. También permite cambiar el nombre cuando se esta en medio de una partida mostrando una ventana emergente para que el usuario confirme. Es el método que se ejecuta primero cuando se inicia el programa, y cuando la variable self.run es igual a 0, después la iguala a 1 para que el apartado de escogencia de base se pueda ejecutar.
+ #Metodo que guarda el usuario
+    def user(self):
+        if(self.run==0 or self.run==1):
+            self.info.configure(text="INGRESE UN NOMBRE DE JUGADOR",bg = "white")
+            self.entry.configure(state="normal")
+            Button(self.gr2, command=self.user_get, text="ACEPTAR").grid(pady=2, padx=2, row=0, column=2, 
+                                                                                                  sticky=(E, W))
+        else:
+            MsgBox = messagebox.askquestion ('Cambiar Usuario','Si cambia de usuario terminara la partida 
+                                                                                      actual.',icon = 'warning')
+            if(MsgBox=='yes'):
+                self.save_text()
+                self.puntos=0
+                self.x=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]
+                self.construir()
+                self.seg=1
+                self.min=5
+                self.tiempo.configure(text="0:00")
+                self.points.configure(text="0")
+                self.run=0
+                self.user()
+    #Metodo que guarda el usuario e inicia el juego
+    def user_get(self):
+        #Reccoje el nombre ingresado
+        self.name=self.entry.get()
+        if(self.name!=""):
+            #Se crea la matriz con los valores aleatorios iniciales
+            self.x=gam()
+            self.run=1
+            self.cambiar_user()
+    #Metodo que permite cambiar el usuario
+    def cambiar_user(self):
+        Label(self.gr2, text="USUARIO: ").grid(pady=5, padx=5, row=0, column=0, sticky=(E, W))
+        self.entry.configure(state="readonly")
+        Button(self.gr2, command=self.user, text="CAMBIAR").grid(pady=2, padx=2, row=0, column=2, sticky=(E, W))
+        self.points.configure(text=self.puntos)
+        self.tiempo.configure(text="0:00")
+        self.info.configure(text="ESCOJA UNA BASE PARA INICIAR",bg = "khaki")
+
+Este es el método que lleva el conteo del tiempo, y lo presenta en la interfaz. También puede redefinir la variable self.run cuando el tiempo se acaba, para que el usuario no pueda realizar más movimientos.
+    def crono(self):
+        if(self.run!=0):
+            if(self.min!=0 or self.seg!=0):
+                if(self.seg>0):
+                    self.seg=self.seg-1
+                    if(self.seg<10):
+                        self.tiempo.configure(text=str(self.min)+":0"+str(self.seg))
+                    else:
+                        self.tiempo.configure(text=str(self.min)+":"+str(self.seg))
+                    self.tiempo.after(1000, self.crono)
+                else:
+                    self.seg=59
+                    self.min=self.min-1
+                    self.tiempo.configure(text=str(self.min)+":"+str(self.seg))
+                    self.tiempo.after(1000, self.crono)
+            else:
+                self.save_text()
+                self.puntos=0
+                self.seg=1
+                self.min=5
+                self.run=0
+                self.info.configure(text="SE ACABO EL TIEMPO",bg = "salmon")
+
+El siguiente grupo de métodos son los que se encargan de reescribir el texto cuando termina una partida. Primero se abre el archivo y se le borran todas sus líneas. Luego se pregunta si el usuario ya existe para verificar si la puntuación obtenida fue mayor y modificar sus datos de la tabla. Si fuera un usuario nuevo entonces compara su puntuación con las existentes para ingresarlo o mover las demás casillas las posiciones debidas. Por último, lee nuevamente el archivo para mostrar la nueva tabla de puntuaciones.
+    def save_text(self):
+        self.score=open("Puntuaciones.txt", "w")
+        self.score.write("")
+        .
+        .
+        .
+            self.mover_name(b-2,m)
+    #Escribe los datos de la tabla en el texto
+    def escr_name(self,b):
+        if(b<19):
+            self.score.write(self.sc[b])
+            self.score.write(self.sc[b+1])
+            self.escr_name(b+2)

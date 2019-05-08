@@ -1,0 +1,169 @@
+A continuación se detallan las tareas que realizan las diferentes funciones y métodos del programa.
+
+Las siguientes librerías se importaron para la creación de la interfaz con Tkinter, el uso de ventanas emergentes, selección de valores aleatorios y realizar copias muertas de variables, respectivamente.
+ from tkinter import Tk
+ from tkinter import *
+ from tkinter import ttk, font
+ from tkinter import messagebox
+ import random
+ import copy
+
+Primero se describirán las funciones de la parte lógica del programa, dedicadas a modificar la matriz principal. La primera de ellas, que se puede ubicar en la línea 431, es la que precisamente se encarga de crear la matriz y retornarla para su uso cuando se necesite. Para esto se crea una variable x que es igual a una matriz 4x4 con todos los valores de sus casillas como 0. Seguido se le añaden dos valores iniciales aleatorios con las funciones siguientes. La tercera función se asegura que el segundo valor no sea igual al primero, así siempre se obtienen dos valores iniciales.
+ #Crea la matriz inicial del juego x con los dos valores aleatorios.
+ def gam():
+    x=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]
+    m=[0,1,2,3]
+    a=ran(m) #valores filas y columnas de la primera posicion
+    b=ran(m)
+    c=ran1(a,b,m)  #segundo valor diferente al primero
+    x[a][b]=ran([2,2,2,2,2,4])
+    x[c[0]][c[1]]=ran([2,2,2,2,2,4])
+    return x
+ #Escoje un valor aleatorio de una lista
+ def ran(m):
+    y=random.choice(m)
+    return y
+ #Escoje un valor aleatorio distinto al primero
+ def ran1(a,b,m):
+    a2=ran(m)
+    b2=ran(m)
+    if(a==a2 and b==b2):
+        return ran1(a,b,m)
+    else:
+        return [a2,b2]
+
+Seguido tenemos dos funciones cuyo trabajo es determinar cuales posiciones de la matriz tienen valor 0, y crear una lista con estas posiciones, a partir de esta lista se selecciona una posición aleatoria para retornarla y generar luego un nuevo valor ahí. Esta función se llama después de realizar un movimiento, para así seguir generando nuevos valores en posiciones vacías. Si ya no hubieran casillas con esta condición, se retorna 0, así no se crean nuevos valores en posiciones ya ocupadas por un valor.
+ #Escoje un valor aleatorio entre las casillas que quedan como 0
+ def ran2(x):
+    c=[]
+    c=zero(x,0,0,c)
+    if(len(c)>0):
+        d=ran(c)
+        return [int(d[0]),int(d[1])]
+    else:
+        return 0
+ #Returna la lista de las casillas con ceros que quedan de la matriz
+ def zero(x,i,j,c):
+    if(i<4):
+        if(j<4):
+            if(x[i][j]==0):
+                c=c+[str(i)+str(j)]
+                return zero(x,i,j+1,c)
+            else:
+                return zero(x,i,j+1,c)
+        else:
+            return zero(x,i+1,0,c)
+    return c
+
+Luego tenemos a la función más importante de la parte lógica. Esta realiza múltiples tareas, pero la principal es la de mover las casillas de la matriz según los parámetros ingresados, con comentarios en el código se describe la utilidad de cada parámetro. Esencialmente lo que hace es recorrer toda la matriz preguntando si el valor de una casilla es 0, para copiar la que esta al lado de esa posición y luego hacerla 0, así se simula el movimiento de una casilla; también, si los valores de las dos casillas evaluadas es igual, entonces se suman y se hace 0 el de la casilla siguiente. Todo este recorrido solo mueve las casillas en una posición, por eso se utiliza un contador (z), para que se ejecute la función 4 veces, así se pueden mover las casillas de extremo a extremo si fuera necesario. También, como las casillas solo deben sumarse una vez, el contador z se utiliza para que solo se sumen después de realizados dos recorridos, que es cuando ya las casillas están juntas, y en el siguiente movimiento solamente se mueven, así se evita que se realice más de una suma por movimiento. La función también guarda en una variable (h) la puntuación, para ir incrementándola cuando se realiza una suma de casillas. Por último, en la variable g se devuelve un valor de 2048 cuando dos casillas sumadas dan este valor, de esta forma se puede saber cuando se ganó el juego.
+ #Funcion encargada de mover las casillas y sumar la puntuacion, tambien determina si se llega a 2048:
+
+ #x=matriz, h=puntuacion, g=devuelve 2048 cuando la suma de dos casillas de ese valor.
+ #i y j son los valores de las filas y columnas.
+ #a, b, c y d son valores que se suman a i y j para moverse por la matriz dependiendo del movimiento.
+ #p determina cuando debe parar el recorrido despues de que se evalua hasta la tercera fila o columna.
+ #P y d tambien se utilizan para determinar cual movimiento se esta realizando y asi tomar una ruta especifica.
+ #z determina el numero de repeticiones que se hacen para mover todas las casillas desde un extremo a otro,
+ # además, determina cuando se deben sumar las casillas o cuando se mueven unicamente.
+ #Up: x, i=0, j=0, a=1, b=0, c=1, d=0, p=2, z=0, h=0, g=0
+ #Down: x, i=3, j=0, a=-1, b=0, c=1, d=0, p=1, z=0, h=0, g=0
+ #Left: x, i=0, j=0, a=0, b=1, c=0, d=1, p=2, z=0, h=0, g=0
+ #Right: x, i=0, j=3, a=0, b=-1, c=0, d=1, p=1, z=0, h=0, g=0
+ def suma(x,i,j,a,b,c,d,p,z,h,g):
+    if(3>=j and 3>=i):
+        if(x[i][j]==0 and z!=2):
+            x[i][j]=x[i+a][j+b]
+            x[i+a][j+b]=0
+        elif(x[i][j]==x[i+a][j+b] and z==2):
+            h=h+x[i][j]+x[i][j]
+            x[i][j]=x[i][j]+x[i][j]
+            if(x[i][j]==2048):
+                g=2048
+            x[i+a][j+b]=0
+        return suma(x,i+d,j+c,a,b,c,d,p,z,h,g)
+    elif(d==0):
+        if(p!=i):
+            return suma(x,i+a,0,a,b,c,d,p,z,h,g)
+        elif(z<3):
+            if(p==2):
+                return suma(x,0,0,a,b,c,d,p,z+1,h,g)
+            else:
+                return suma(x,3,0,a,b,c,d,p,z+1,h,g)
+        else:
+            return [x,h,g]
+    else:
+        if(p!=j):
+            return suma(x,0,j+b,a,b,c,d,p,z,h,g)
+        elif(z<3):
+            if(p==2):
+                return suma(x,0,0,a,b,c,d,p,z+1,h,g)
+            else:
+                return suma(x,0,3,a,b,c,d,p,z+1,h,g)
+        else:
+            return [x,h,g]
+
+Esta función es la que se encarga de comprobar si quedan movimientos posibles después de que se realizo un movimiento. Básicamente, lo que hace es recorrer la matriz de de izquierda a derecha y luego de arriba a abajo (para esto se utiliza el z), e ir preguntando en cada casilla si la siguiente es igual a esta o si es 0, si alguna de las dos condiciones se cumple retorna True para continuar con el juego, y si no, retorna False para terminar la partida.
+ #Funcion que determina si todavia quedan movimientos
+ #x es la matriz, i y j sus filas y columnas, z determina la direccion en que se evalua.
+ def gameover(x,i,j,z):
+    if(z==0):
+        if(i<3):
+            if(x[i][j]==x[i+1][j] or x[i][j]==0):
+                return True
+            elif(x[i+1][j]==0):
+                return True
+            else:
+                return gameover(x,i+1,j,z)
+        elif(j<3):
+            return gameover(x,0,j+1,z)
+        else:
+            return gameover(x,0,0,z+1)
+    elif(z==1):
+        if(j<3):
+            if(x[i][j]==x[i][j+1] or x[i][j]==0):
+                return True
+            elif(x[i][j+1]==0):
+                return True
+            else:
+                return gameover(x,i,j+1,z)
+        elif(i<3):
+            return gameover(x,i+1,0,z)
+        else:
+            return gameover(x,0,0,z+1)
+    else:
+        return False
+
+Por último, el trabajo de la siguiente función es solamente convertir los valores de la matriz a su equivalente en base binaria, octal o hexadecimal, según sea requerido.
+ #Funcion que convierte de decimal a base binaria, octal o hexadecimal     
+ # x=int, b=base(2,8,16)
+ def conv(x,b):
+    if(x>b-1):
+        if(x%b==10):
+            return conv(x//b,b) + "A"
+        elif(x%b==11):
+            return conv(x//b,b) + "B"
+        elif(x%b==12):
+            return conv(x//b,b) + "C"
+        elif(x%b==13):
+            return conv(x//b,b) + "D"
+        elif(x%b==14):
+            return conv(x//b,b) + "E"
+        elif(x%b==15):
+            return conv(x//b,b) + "F"
+        else:
+            return conv(x//b,b) + str(x%b)
+    else:
+        if(x%b==10):
+            return "A"
+        elif(x%b==11):
+            return "B"
+        elif(x%b==12):
+            return "C"
+        elif(x%b==13):
+            return "D"
+        elif(x%b==14):
+            return "E"
+        elif(x%b==15):
+            return "F"
+        else:
+            return str(x%b)

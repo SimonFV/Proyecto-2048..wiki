@@ -1,0 +1,48 @@
+Bitácora
+
+A continuación se presenta una lista de las implementaciones que se fueron realizando al repositorio ordenada por fechas.
+
+15 de abril:
+1. Se creó el archivo principal contenedor de todo el código necesario para ejecutar la aplicación.
+2. Se diseñaron las primeras tareas en el administrador de proyectos de GitHub en base a la planificación previa, las cuales se irán realizando en orden de prioridad. Al avanzar con el proyecto se agregarán nuevas tareas según se requiera.
+3. Se añadieron las funciones necesarias para crear la matriz principal de 4x4 con sus dos valores iniciales seleccionados aleatoriamente.
+
+16 de abril:
+1. Se creó el archivo Readme y se le agrego una pequeña descripción del proyecto.
+
+17 de abril:
+1. Se subió un archivo que contiene el código del prototipo de la interfaz, para mantenerlo separado de la parte lógica.
+
+19 de abril:
+1. Se creo la función encargada de realizar los movimientos a las casillas de la matriz según el movimiento que se desee realizar.
+2. Se creó también la función que recibe un valor decimal y devuelve su equivalente en binario, octal o hexadecimal, según se requiera.
+3. Se trabajó en el código que detecta las entradas de teclado para así realizar una acción específica, pero se presentó el problema de que solo se detectan las teclas con letras, por lo que se debe encontrar una forma de que se detecten también las flechas.
+
+21 de abril:
+1. Se agregó la función que crea la matriz inicial, del código principal, al archivo que mantiene el código de la interfaz, y se integró para que se muestre esta matriz cuando se inicia la aplicación.
+2. Se agregó la función que detecta cuando se presionan las teclas de las flechas y que realiza una acción en base a esto.
+
+26 de abril:
+1. Se integró el código de la interfaz en el archivo contenedor del código principal.
+2. Se crearon los métodos que realizan los movimientos a la matriz, utilizando el valor recibido por teclado y aplicando la función encargada de mover las casillas con los parámetros correctos. Además se le adjuntó una función que genera un nuevo valor aleatorio después de realizar un movimiento.
+3. También se retocaron algunas líneas para optimizar la interacción de la interfaz con la parte lógica.
+4. Se creo la variable que almacena la puntuación de la partida y se le agregó la operación que va sumando los puntos a la función lógica que realiza los movimientos de las casillas.
+
+2 de mayo:
+1. Se subió el archivo Puntuaciones.txt que tendrá almacenadas las puntuaciones y los nombres de usuario, al iniciar la partida el código leerá este archivo para mostrar sus datos en la tabla de la interfaz, y al finalizar una partida guardará la puntuación del usuario.
+2. Se implementó una función lógica que revisa el estado de la matriz después de cada movimiento para determinar si quedan movimientos disponibles. También se creó el método que mide los 5 minutos de tiempo y los muestra por pantalla. Estas dos condiciones servirán para saber cuando se pierde una partida.
+3. Se solucionó un problema con el refrescamiento del tablero del juego, realizando unos reajustes al método encargado de mostrar la matriz en la interfaz.
+4. Se modificó el funcionamiento de la función que generaba los valores aleatorios después de un movimiento y se optimizó dividiendo el trabajo en dos funciones nuevas, una que guarda las casillas con ceros que quedan en la matriz, y otra que selecciona una casilla aleatoria de dicha lista.
+5. Se modificaron algunas líneas para complementar los nuevos añadidos.
+
+5 de mayo:
+1. Se creó el método que permite seleccionar la base y se combinó con la función lógica que convierte entre bases para así mostrar el valor deseado por pantalla.
+2. Se agregaron nuevos métodos para manipular el archivo de texto cuando finaliza una partida y así guardar el usuario y su puntuación si supera alguna de las mejores puntuaciones.
+3. Se agregó una variable que determina el estado en que se encuentra la interfaz, de esta forma se ejecutan solo ciertos sectores de la interfaz en base a este valor, y así mantener un orden al interactuar con el usuario. Se modificaron, entonces, los diferentes métodos para que se coordinen con este valor.
+4. Se modificó la estructura de los datos del texto para complementarse mejor con el programa.
+5. Se le agregó un parámetro extra a la función lógica que realiza los movimientos de las casillas para que determine cuando una suma de dos casillas da como resultado 2048 y así saber cuando se gana la partida.
+
+7 de mayo:
+1. Se realizaron cambios menores para mejorar algunos aspectos de la interfaz, como la fuente de los textos o el color de botones y labels. 
+2. También se retocaron algunas funciones de la parte lógica del juego pero sin alterar su resultado final.
+3. Se finaliza así, con el programa completo.
